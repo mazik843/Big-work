@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Список заявок — Общежитие «Юность»</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="/" class="brand">Общежитие «Юность»</a>
+      <nav>
+        <a href="/" class="nav-link">Главная</a>
+        <a href="/apply" class="nav-link">Подать заявку</a>
+        <a href="/applications" class="nav-link">Список заявок</a>
+        <a href="/manage" class="nav-link">Управление</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="applications" class="card">
+      <h2>Список заявок</h2>
+      <p class="muted">Поиск по ФИО или группе и фильтр по статусу.</p>
+
+      <form action="/applications" method="get" class="filters">
+        <input id="search-input" name="search" type="text" placeholder="Поиск по ФИО или группе..." />
+        <select id="status-filter" name="status">
+          <option value="">Все статусы</option>
+          <option value="new">Новая (new)</option>
+          <option value="in review">На рассмотрении (in review)</option>
+          <option value="Approved">Одобрена (Approved)</option>
+          <option value="declined">Отклонена (declined)</option>
+        </select>
+        <button type="submit" class="button">Найти</button>
+        <button type="reset" class="button">Сбросить</button>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>ФИО</th>
+              <th>Группа</th>
+              <th>Телефон</th>
+              <th>Статус</th>
+              <th>Комментарий</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

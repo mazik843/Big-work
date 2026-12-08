@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Управление заявками — Общежитие «Юность»</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="/" class="brand">Общежитие «Юность»</a>
+      <nav>
+        <a href="/" class="nav-link">Главная</a>
+        <a href="/apply" class="nav-link">Подать заявку</a>
+        <a href="/applications" class="nav-link">Список заявок</a>
+        <a href="/manage" class="nav-link">Управление</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="manage" class="card">
+      <h2>Управление заявками</h2>
+      <p class="muted">Выберите заявку, измените статус и при необходимости добавьте комментарий.</p>
+
+      <form action="/manage" method="post">
+        <div class="form-group">
+          <label for="manage-select">Заявка</label>
+          <select id="manage-select" name="application_id"></select>
+        </div>
+
+        <div class="meta-grid">
+          <div><div class="meta-label">ФИО</div><strong>—</strong></div>
+          <div><div class="meta-label">Группа</div><span>—</span></div>
+          <div><div class="meta-label">Телефон</div><span>—</span></div>
+          <div><div class="meta-label">Год рождения</div><span>—</span></div>
+          <div><div class="meta-label">Создана</div><span>—</span></div>
+          <div><div class="meta-label">Дата решения</div><span>—</span></div>
+        </div>
+
+        <div class="form-group">
+          <label for="m-status">Статус</label>
+          <select id="m-status" name="status">
+            <option value="new">new — Новая</option>
+            <option value="in review">in review — На рассмотрении</option>
+            <option value="Approved">Approved — Одобрена</option>
+            <option value="declined">declined — Отклонена</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="m-comment">Комментарий сотрудника</label>
+          <textarea id="m-comment" name="staff_comment" rows="3" placeholder="Например: Места в наличии"></textarea>
+        </div>
+
+        <button type="submit" class="button btn-primary">Сохранить решение</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

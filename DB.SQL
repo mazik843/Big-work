@@ -14,7 +14,3 @@ CREATE TABLE admin(
     created_at TIMESTAMP NOT NULL DEFAULT now(),
     decision_date TIMESTAMP
 );
-
-
-INSERT INTO users(full_name, group_name, phone, birth_year)
-VALUES("Иван Долбаебов Долбаеб", "дик-2103", "+7-902-123-43-53", "21.11.2000")
